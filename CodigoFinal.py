@@ -19,6 +19,7 @@ Descripción:
 
 
 #%% Imports
+import os
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
@@ -27,6 +28,11 @@ from sklearn.model_selection import train_test_split, KFold
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.tree import DecisionTreeClassifier
 from sklearn.metrics import accuracy_score, confusion_matrix, ConfusionMatrixDisplay, precision_score, recall_score, f1_score
+
+#%% Rutas: el script funciona desde cualquier carpeta
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
+for carpeta in ("Imagenes", "ResultadosGraficos", "ResultadosMetricas"):
+    os.makedirs(carpeta, exist_ok=True)
 
 #%% Cargar datos
 
@@ -67,7 +73,7 @@ def mostrar_ejemplos(clase1, clase2):
         axes[1, i].set_title(f'Clase {clase2}')
         axes[1, i].axis('off')
     plt.tight_layout()
-    plt.savefig(f'imagenes/Clase{clase1}_vs_Clase{clase2}.png')
+    plt.savefig(f'Imagenes/Clase{clase1}_vs_Clase{clase2}.png')
     plt.show()
     
 
@@ -167,19 +173,19 @@ for i in range(10):
     plt.title(f"{i}: {class_names[i]}")
     plt.axis('off')
 plt.tight_layout()
-plt.savefig('imagenes/imagen_por_clase.png')
+plt.savefig('Imagenes/imagen_por_clase.png')
 plt.show() 
 #%% Distribución de clases
 sns.countplot(x=y)
 plt.title("Distribución de clases")
 plt.xlabel("Etiqueta/Label")
 plt.ylabel("Cantidad de imágenes")
-plt.savefig('imagenes/distribucion.png')
+plt.savefig('Imagenes/distribucion.png')
 plt.show() 
 #Las clases estan distribuidas por igual
 
 #%% Heatmap de IQR de todas las clases
-visualizarIQRPorPixel(X,"IQR-por-pixel")
+visualizarIQRPorPixel(X,"ResultadosGraficos/IQR-por-pixel")
 
 #%% Comparación de clases
 
@@ -193,17 +199,17 @@ for i in range(10):
     plt.title(f"Clase {i}")
     plt.axis('off')
 plt.tight_layout()
-plt.savefig('imagenes/imagen_promedio_por_clase.png')
+plt.savefig('Imagenes/imagen_promedio_por_clase.png')
 plt.show()
 
 
 #%% Comparación de IQR entre clases
 # 1 contra 2
 pantsYSueters = X[(y== 1 ) | (y == 2)]
-visualizarIQRPorPixel(pantsYSueters,"IQR-1vs2")
+visualizarIQRPorPixel(pantsYSueters,"ResultadosGraficos/IQR-1vs2")
 # 2 contra 4 contra 6
 suetersCoatsShirts = X[(y== 2 ) | (y == 4) | (y == 6 )]
-visualizarIQRPorPixel(suetersCoatsShirts,"IQR-2vs4vs6")
+visualizarIQRPorPixel(suetersCoatsShirts,"ResultadosGraficos/IQR-2vs4vs6")
 
 #%% promedio de píxeles por cada clase
 plt.suptitle("Imagen promedio por clase")
@@ -221,9 +227,9 @@ for i, ax in enumerate(axes.flat):
     ax.imshow(imgs.iloc[i].values.reshape(28, 28), cmap="gray")
     ax.axis('off')
 plt.suptitle("10 ejemplos de clase 8 (Bag)")
-plt.savefig('imagenes/clase8_variabilidad_interna.png')
+plt.savefig('Imagenes/clase8_variabilidad_interna.png')
 plt.show()
-visualizarIQRPorPixel(X[y == 8],"IQR-bolsos")
+visualizarIQRPorPixel(X[y == 8],"ResultadosGraficos/IQR-bolsos")
 
 
 # --- Clasificación binaria con train-test y knn ---
@@ -233,14 +239,14 @@ primera_col = df_08.columns[0]
 X_08 = df_08.drop(columns=[primera_col,'label'])
 y_08 = df_08['label']
 
-visualizarIQRPorPixel(X_08,"IQR-0-8")
+visualizarIQRPorPixel(X_08,"ResultadosGraficos/IQR-0-8")
 print("Analizar balanceo")
 print("Clases presentes:", y_08.unique())
 print("Cantidad de imágenes por clase:")
 print(y_08.value_counts())
 sns.countplot(x=y_08)
 plt.title("Distribución de clases 0 y 8")
-plt.savefig("imagenes/dist_clases_0_8.png")
+plt.savefig("Imagenes/dist_clases_0_8.png")
 plt.show()
 
 #%% Ejercicio 2.b - Separar en train y test
@@ -276,9 +282,9 @@ nombresCombinaciones3atr = ["3A",
                         "3H"]
 
 visualizarConjuntosPixeles(combinaciones3atr, nombresCombinaciones3atr,
-                           "pixeles-3-atributos")
+                           "ResultadosGraficos/pixeles-3-atributos")
 entrenarYGuardarMetricas(combinaciones3atr,nombresCombinaciones3atr,
-                          "metricas-bin-knn3-3-atributos.csv")
+                          "ResultadosMetricas/metricas-bin-knn3-3-atributos.csv")
 
 #%% 2c - diferentes combinaciones de diferentes cantidades de atributos
 combinacionesVariosAtr = [
@@ -306,10 +312,10 @@ nombresCombinacionesVariosAtr = [
     'Dispersos \n6px',
     'Fila medio \n6px'
     ]
-visualizarConjuntosPixeles(combinacionesVariosAtr, nombresCombinacionesVariosAtr,"pixeles-n-atributos")
+visualizarConjuntosPixeles(combinacionesVariosAtr, nombresCombinacionesVariosAtr,"ResultadosGraficos/pixeles-n-atributos")
 entrenarYGuardarMetricas(combinacionesVariosAtr,
                                          nombresCombinacionesVariosAtr,
-                                         "metricas-bin-knn3-n-atributos.csv")
+                                         "ResultadosMetricas/metricas-bin-knn3-n-atributos.csv")
 
 #%% Ejercicio 2.d - Comparar modelos con distinta cantidad de atributos y distintos k
 conjuntos = [
@@ -347,7 +353,7 @@ for i in range(len(conjuntos)):
         dicts_k_metricas.append(dict_exactitud)
 #creo y guardo el dataframe
 df_metricas_k = pd.DataFrame(data=dicts_k_metricas)   
-df_metricas_k.to_csv("metricas-bin-knn-k-variable.csv",index=False) 
+df_metricas_k.to_csv("ResultadosMetricas/metricas-bin-knn-k-variable.csv",index=False) 
 
 
 #%% Visualización de valores de metricas para valores distintos de k
@@ -379,7 +385,7 @@ for i in range(len(metricas)):
     
     #dibujo y guardo el grafico de la metrica con todos los conjuntos
     plt.tight_layout()
-    plt.savefig(metricas[i]+"-knn-k-variable")
+    plt.savefig("ResultadosGraficos/"+metricas[i]+"-knn-k-variable")
     plt.show()
     
 #%% --- Clasificación multiclase, k-folding con arboles de decisión ---

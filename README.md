@@ -2,6 +2,30 @@
 
 Trabajo Práctico 02 de la materia **Laboratorio de Datos** (FCEN, UBA)
 
+**Trabajo en equipo (4 integrantes).**
+
+**Resultado principal:** árbol de decisión con 80,5% de exactitud en el conjunto *held-out* (10 clases), con la profundidad elegida por validación cruzada. [Informe completo](InformeFinal.pdf).
+
+![Un ejemplo de cada clase](Imagenes/imagen_por_clase.png)
+
+## Cómo ejecutarlo
+
+```bash
+pip install -r requirements.txt
+python descargar_datos.py   # genera Fashion-MNIST.csv (descarga desde OpenML)
+python CodigoFinal.py
+```
+
+El CSV descargado puede ordenar las filas distinto que el usado originalmente, así que las métricas pueden variar levemente.
+
+## Conclusiones
+
+- **Binaria (remera vs. bolso, KNN):** importa más dónde están los píxeles elegidos que cuántos son; los de las esquinas casi no sirven.
+
+![Matrices de confusión de KNN con 3 atributos](ResultadosGraficos/matrices-3-atributos.png)
+
+- **Multiclase (árboles):** la mejor profundidad probada (1 a 10) fue 10. Las confusiones se concentran en prendas parecidas, como Pullover/Coat y T-shirt/Shirt.
+
 ## Descripción General
 
 Este proyecto aborda el desarrollo y la evaluación de modelos de aprendizaje supervisado sobre el dataset Fashion-MNIST. 
@@ -29,4 +53,4 @@ El análisis utiliza el dataset público **Fashion-MNIST**, compuesto por:
 - **Machine Learning & Métricas:** Scikit-Learn
 - **Procesamiento de Datos:** Pandas, NumPy
 - **Visualización:** Matplotlib, Seaborn
-- **Entorno de Desarrollo:** Jupyter Notebook / Spyder
+- **Entorno de Desarrollo:** Spyder
